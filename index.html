@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090909">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="KING MUSIC">
+<meta name="description" content="Dein persönliches Musikstudio.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>KING MUSIC STUDIO</title>
+<style>
+:root{--bg:#090909;--panel:#151515;--panel2:#1d1b17;--gold:#d8b46b;--gold2:#a77b32;--muted:#a9a39a;--line:#373127;--white:#f5f1e8}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#211a0d 0,#090909 42%);color:var(--white);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+.app{max-width:980px;margin:auto;min-height:100vh;padding:18px 16px 90px}.top{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding:8px 0 18px}
+.brand{display:flex;gap:12px;align-items:center}.crown{width:44px;height:44px;border:1px solid var(--gold2);border-radius:13px;display:grid;place-items:center;color:var(--gold);font-size:23px;background:#1d180f}
+h1{font-size:17px;letter-spacing:2px;color:var(--gold);margin:0}.sub{font-size:10px;letter-spacing:2px;color:var(--muted)}
+.status{font-size:11px;color:#c9b17e;border:1px solid #554323;padding:5px 9px;border-radius:20px}
+.hero{padding:30px 4px 22px}.eyebrow{color:var(--gold);letter-spacing:2px;font-size:11px}.hero h2{font-size:clamp(28px,6vw,46px);line-height:1.05;margin:8px 0}.hero p{color:var(--muted);margin:10px 0 0}
+.grid{display:grid;grid-template-columns:1.2fr .8fr;gap:15px}.panel{background:linear-gradient(145deg,#191919,#111);border:1px solid var(--line);border-radius:17px;padding:18px;margin-bottom:15px}.panel h3{margin:0 0 15px;font-size:14px;letter-spacing:1px;color:var(--gold)}
+label{display:block;color:#c8c0b3;font-size:12px;margin:12px 0 6px}input,select,textarea{width:100%;background:#0d0d0d;color:var(--white);border:1px solid #39342b;border-radius:10px;padding:12px;font:inherit;outline:none}input:focus,select:focus,textarea:focus{border-color:var(--gold2)}textarea{min-height:175px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.rangehead{display:flex;justify-content:space-between;color:#c8c0b3;font-size:12px}input[type=range]{padding:0;accent-color:var(--gold)}
+button{border:0;border-radius:11px;padding:12px 15px;font-weight:700;cursor:pointer}.primary{background:linear-gradient(100deg,#a77b32,#e4c47f);color:#17120a;width:100%;margin-top:15px}.secondary{background:#242018;color:var(--gold);border:1px solid #5b4728}.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{padding:8px 11px;border:1px solid #443a29;border-radius:30px;background:#111;color:#c9c1b4;font-size:12px;cursor:pointer}.chip.active{background:#302514;color:#f0d18c;border-color:var(--gold2)}
+.stat{background:#201b12;border:1px solid #4a3b22;border-radius:12px;padding:12px}.stat b{display:block;color:var(--gold);font-size:19px}.stat span{color:var(--muted);font-size:11px}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#0d0d0dee;border-top:1px solid var(--line);display:flex;justify-content:center;gap:clamp(14px,5vw,55px);padding:10px 6px calc(10px + env(safe-area-inset-bottom));backdrop-filter:blur(15px)}
+.nav button{background:transparent;color:#9e9688;padding:5px 9px;font-size:11px}.nav button.active{color:var(--gold)}.nav strong{display:block;font-size:18px;font-weight:500}
+.hidden{display:none!important}.result{border:1px solid #584626;background:#1d180f;border-radius:12px;padding:13px;margin-top:12px;white-space:pre-wrap;font-size:12px;color:#e8d8b5}.track{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid #302b22}.track:last-child{border:0}.track small{display:block;color:var(--muted)}.notice{color:#b9ad98;font-size:12px;background:#19160f;border-left:3px solid var(--gold2);padding:10px 12px;border-radius:7px}
+@media(max-width:700px){.grid{grid-template-columns:1fr}.app{padding:12px 12px 90px}.hero{padding-top:25px}.panel{padding:15px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top"><div class="brand"><div class="crown">♛</div><div><h1>KING MUSIC STUDIO</h1><div class="sub">YOUR OWN AI MUSIC WORKSPACE</div></div></div><div class="status">IPHONE TEST · 0.1</div></header>
+<section class="hero"><div class="eyebrow">WELCOME TO YOUR STUDIO</div><h2>Dein Sound.<br><span style="color:var(--gold)">Deine Regeln.</span></h2><p>Entwickle Songs, forme deinen Sound und verwalte deine Musik an einem Ort.</p></section>
+
+<section id="studio">
+<div class="grid">
+<div>
+<div class="panel"><h3>01 / SONG-PRODUKTION</h3>
+<label for="title">Songtitel</label><input id="title" value="Nachts in Köln">
+<label>Musikrichtung</label><div class="chips" id="genres"><button class="chip active">Gangster Trap</button><button class="chip">Deutschrap</button><button class="chip">Melodic Trap</button><button class="chip">Drill</button><button class="chip">R&amp;B</button><button class="chip">Pop</button></div>
+<label>Stimmung</label><select id="mood"><option>Dunkel &amp; atmosphärisch</option><option>Aggressiv &amp; hart</option><option>Emotional &amp; melodisch</option><option>Luxuriös &amp; elegant</option><option>Motivierend &amp; energiegeladen</option></select>
+<div class="row"><div><label>Stimme</label><select id="voice"><option>Weiblich · warm</option><option>Männlich · tief</option><option>Männlich · melodisch</option><option>Weiblich · kraftvoll</option><option>Instrumental</option></select></div><div><label>Songlänge</label><select id="duration"><option>3 Minuten</option><option>1 Minute</option><option>2 Minuten</option><option>4 Minuten</option></select></div></div>
+<label class="rangehead"><span>Tempo</span><b id="bpmval">140 BPM</b></label><input id="bpm" type="range" min="70" max="180" value="140">
+<label for="lyrics">Songtext</label><textarea id="lyrics">[Intro]
+Köln bei Nacht, die Lichter gehen an …
+
+[Refrain]
+Neues Jahr, neues Glück,
+wir schauen nach vorne, niemals zurück.</textarea>
+<button class="primary" id="generate">♛ PRODUKTIONSAUFTRAG ERSTELLEN</button><div id="output" class="result hidden"></div>
+</div></div>
+<div>
+<div class="panel"><h3>02 / DEIN STUDIO</h3><div class="row"><div class="stat"><b>01</b><span>Studio-Projekt</span></div><div class="stat"><b>∞</b><span>Deine Ideen</span></div></div><p class="notice" style="margin-top:14px">Die Oberfläche ist lokal interaktiv. Die Verbindung zum eigenen GPU-Musikserver wird in einem späteren Entwicklungsschritt ergänzt.</p></div>
+<div class="panel"><h3>03 / PRODUKTIONSKETTE</h3><div class="track"><div>✎ <b>Songtext</b><small>Lyrics &amp; Struktur</small></div><span>01</span></div><div class="track"><div>♫ <b>Beat &amp; Sound</b><small>Genre, Tempo, Stimmung</small></div><span>02</span></div><div class="track"><div>◉ <b>KI-Stimme</b><small>Gesang &amp; Performance</small></div><span>03</span></div><div class="track"><div>⇩ <b>Export</b><small>WAV / MP3 später</small></div><span>04</span></div></div>
+</div></div></section>
+
+<section id="voices" class="hidden"><div class="panel"><h3>KI-STIMMEN</h3><p style="color:var(--muted)">Stimmenprofile für die spätere selbst gehostete Gesangs-KI.</p><div class="track">Weiblich · warm <span class="chip active">Auswahl</span></div><div class="track">Männlich · tief <span class="chip">Geplant</span></div><div class="track">Männlich · melodisch <span class="chip">Geplant</span></div><div class="track">Weiblich · kraftvoll <span class="chip">Geplant</span></div><p class="notice">Keine echten Stimmen werden hier bereits generiert. Stimmenmodell und Nutzungsrechte werden separat ausgewählt.</p></div></section>
+<section id="beats" class="hidden"><div class="panel"><h3>BEAT-WORKSHOP</h3><p style="color:var(--muted)">Wähle die Richtung für deinen nächsten Beat.</p><div class="chips"><button class="chip active">Dark Trap</button><button class="chip">Drill 808</button><button class="chip">Melodic Piano</button><button class="chip">Cinematic</button><button class="chip">Classic Boom Bap</button></div><p class="notice" style="margin-top:15px">Die Beat-Erzeugung wird nach Auswahl und Integration des lizenzierten Musikmodells aktiviert.</p></div></section>
+<section id="songs" class="hidden"><div class="panel"><h3>MEINE SONGS</h3><div id="songlist"><p style="color:var(--muted)">Deine gespeicherten Produktionsaufträge erscheinen hier.</p></div></div></section>
+</div>
+<nav class="nav"><button class="active" data-page="studio"><strong>⌘</strong>Studio</button><button data-page="voices"><strong>◉</strong>Stimmen</button><button data-page="beats"><strong>♫</strong>Beats</button><button data-page="songs"><strong>▤</strong>Songs</button></nav>
+<script>
+let genre='Gangster Trap';const $=id=>document.getElementById(id);
+$('bpm').addEventListener('input',e=>$('bpmval').textContent=e.target.value+' BPM');
+document.querySelectorAll('#genres .chip').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#genres .chip').forEach(x=>x.classList.remove('active'));b.classList.add('active');genre=b.textContent}));
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));b.classList.add('active');['studio','voices','beats','songs'].forEach(p=>$(p).classList.toggle('hidden',p!==b.dataset.page))}));
+let saved=JSON.parse(localStorage.getItem('kms_saved')||'[]');
+function renderSongs(){ $('songlist').innerHTML=saved.length?saved.map((s,i)=>`<div class="track"><div><b>${escapeHtml(s.title)}</b><small>${escapeHtml(s.genre)} · ${s.bpm} BPM · ${escapeHtml(s.mood)}</small></div><button class="secondary" data-copy="${i}">Kopieren</button></div>`).join(''):'<p style="color:var(--muted)">Noch keine Projekte gespeichert.</p>';document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',()=>{const s=saved[Number(b.dataset.copy)];const t=`${s.title}\n${s.genre} · ${s.bpm} BPM\n\n${s.lyrics}`;navigator.clipboard?.writeText(t);b.textContent='Kopiert';}));}
+renderSongs();
+$('generate').addEventListener('click',()=>{const data={title:$('title').value||'Ohne Titel',genre,mood:$('mood').value,voice:$('voice').value,duration:$('duration').value,bpm:$('bpm').value,lyrics:$('lyrics').value};const text=`KING MUSIC STUDIO — PRODUKTIONSAUFTRAG\nTitel: ${data.title}\nGenre: ${data.genre}\nStimmung: ${data.mood}\nStimme: ${data.voice}\nLänge: ${data.duration}\nTempo: ${data.bpm} BPM\n\nSongtext:\n${data.lyrics}`;$('output').textContent=text+'\n\nHinweis: Noch keine Audioerzeugung — Serveranbindung folgt.';$('output').classList.remove('hidden');saved.unshift(data);localStorage.setItem('kms_saved',JSON.stringify(saved));renderSongs();});
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
+</script>
+</body></html>
